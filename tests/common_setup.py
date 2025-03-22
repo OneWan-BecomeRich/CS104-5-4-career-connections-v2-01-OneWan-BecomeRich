@@ -101,7 +101,8 @@ def pre_test_setup(test_name=None):
                 "studentCode": student_code,
                 "pytestCode": pytest_code,
                 "autogradingConfig": json.dumps(autograding_config),
-                "terminalOutputs": list(test_outputs.values())
+                "terminalOutputs": list(test_outputs.values()),
+                "studentRepositoryName": os.path.basename(os.getcwd())
             }
 
             # Send the POST request
@@ -133,7 +134,7 @@ def pre_test_setup(test_name=None):
             + "\nSpecific Code Feedback:\n"
             + "\n".join(
                 [
-                    f"Line {feedback['line']}: {feedback['feedback']}\nRecommendation: {feedback['recommendation']}\n"
+                    f"{feedback['feedback']}\nRecommendation: {feedback['recommendation']}\n"
                     for feedback in test_response_data["specificCodeFeedback"]["code"]
                 ]
             )
