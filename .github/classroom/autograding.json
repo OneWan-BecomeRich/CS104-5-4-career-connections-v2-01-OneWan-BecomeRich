@@ -3,7 +3,7 @@
       {
         "name": "Run tests for valid book",
         "setup": "pip install -r requirements.txt",
-        "run": "pytest tests/test_get_summary_valid_book_and_chapter.py",
+        "run": "pytest tests/get_summary_valid_book_and_chapter.py",
         "input": "",
         "output": "",
         "comparison": "exact",
@@ -13,7 +13,7 @@
       {
         "name": "Run tests for invalid book",
         "setup": "pip install -r requirements.txt",
-        "run": "pytest tests/test_get_summary_invalid_book.py",
+        "run": "pytest tests/get_summary_invalid_book.py",
         "input": "",
         "output": "",
         "comparison": "exact",
@@ -23,7 +23,7 @@
       {
         "name": "Run tests for invalid chapter",
         "setup": "pip install -r requirements.txt",
-        "run": "pytest tests/test_get_summary_invalid_chapter.py",
+        "run": "pytest tests/get_summary_invalid_chapter.py",
         "input": "",
         "output": "",
         "comparison": "exact",
@@ -31,9 +31,9 @@
         "points": 5
       },
       {
-        "name": "Run tests for invalid chapter",
+        "name": "Run tests for finishes without errors",
         "setup": "pip install -r requirements.txt",
-        "run": "pytest tests/test_program_finishes_without_errors.py",
+        "run": "pytest tests/program_finishes_without_errors.py",
         "input": "",
         "output": "",
         "comparison": "exact",
