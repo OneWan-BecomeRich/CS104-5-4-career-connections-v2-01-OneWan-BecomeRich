@@ -13,37 +13,26 @@ from central_setup.central_setup import (
     run_single_test,  # this function is called by the test files that import it from this file: common_setup.py
 )
 
+program_name = 'accessAPI.py'
+
 def run_test(test_name, test_description, error_message):
     run_single_test(test_name, test_description, error_message, pre_test_setup)
 
-def custom_run_program(commands):
-    process = subprocess.Popen(
-        ['python', 'accessAPI.py'],
-        stdin=subprocess.PIPE,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True
-    )
-    
-    stdout, stderr = process.communicate(input=commands)
-    
-    return stdout
-
 def logic_get_summary_valid_book_and_chapter():
-    commands = "1Nephi\n2\n"
-    return custom_run_program(commands)
+    """Test if the program correctly retrieves summary for valid book and chapter."""
+    return run_program(['1Nephi', '2'], program_name)
 
 def logic_get_summary_invalid_book():
-    commands = "InvalidBook\n1\n"
-    return custom_run_program(commands)
+    """Test if the program handles invalid book inputs gracefully."""
+    return run_program(['InvalidBook', '1'], program_name)
 
 def logic_get_summary_invalid_chapter():
-    commands = "1Nephi\nInvalidChapter\n"
-    return custom_run_program(commands)
+    """Test if the program handles invalid chapter inputs gracefully."""
+    return run_program(['1Nephi', 'InvalidChapter'], program_name)
 
 def logic_program_finishes_without_errors():
-    commands = "1Nephi\n2\nn\n"
-    return custom_run_program(commands)
+    """Test if the program completes successfully."""
+    return run_program(['1Nephi', '2', 'n'], program_name)
 
 def pre_test_setup(test_name=None):
     test_outputs = {}
